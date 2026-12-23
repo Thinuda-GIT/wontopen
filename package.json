@@ -1,0 +1,19 @@
+{
+  "name": "wontopen",
+  "version": "1.0.0",
+  "description": "Drop in a file that won't open. Find out why, and what to do next.",
+  "license": "MIT",
+  "author": "Thinuda Weththasingha",
+  "homepage": "https://thinuda-git.github.io/wontopen/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thinuda-GIT/wontopen.git"
+  },
+  "private": true,
+  "bin": {
+    "wontopen": "cli.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

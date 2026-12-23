@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+  <title>wontopen: find out why a file won't open</title>
+  <meta name="description" content="Drop in a file that won't open. See what is wrong with it and what to do next. Nothing is uploaded.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='9' width='19' height='14' fill='%23183a5a'/%3E%3Crect x='22' y='9' width='10' height='14' fill='%23c2371f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <p class="name">wontopen</p>
+    <a href="https://github.com/Thinuda-GIT/wontopen">Source code</a>
+  </header>
+
+  <main>
+    <section class="ask" id="ask">
+      <h1>Why won't it open?</h1>
+      <p class="lead">Drop in a file. See what is wrong with it and what to do next.</p>
+      <div class="drop" id="drop">
+        <p>Drop files anywhere on this page</p>
+        <button type="button" id="choose">Choose files</button>
+        <input type="file" id="file" multiple hidden>
+      </div>
+      <p class="quiet">Your files stay on this device. Nothing is uploaded.</p>
+      <h2>No broken file to hand? Try one of these</h2>
+      <ul class="examples">
+        <li><button type="button" class="link" data-example="web">A "PDF" that is really a sign-in page</button></li>
+        <li><button type="button" class="link" data-example="cut">A download that stopped early</button></li>
+        <li><button type="button" class="link" data-example="heic">An iPhone photo with the wrong name</button></li>
+        <li><button type="button" class="link" data-example="virus">A virus posing as an invoice</button></li>
+      </ul>
+    </section>
+
+    <section class="results" aria-label="Results">
+      <div id="empty">
+        <h2>What it looks for</h2>
+        <dl class="legend">
+          <div><dt>Whole</dt><dd><span class="strip" data-strip="data 1"></span>Everything is there. The name or the program is the problem.</dd></div>
+          <div><dt>Cut short</dt><dd><span class="strip" data-strip="data .62, missing .38"></span>The download or copy stopped before the end.</dd></div>
+          <div><dt>Blank</dt><dd><span class="strip" data-strip="data .45, blank .55"></span>Full size, but part of it was never written.</dd></div>
+          <div><dt>Damaged</dt><dd><span class="strip" data-strip="data .5, hurt .05, data .45"></span>Some of the contents changed.</dd></div>
+        </dl>
+        <p class="quiet">It also spots wrong endings, web pages saved as documents, shortcuts sent instead of files, passwords, and programs in disguise.</p>
+      </div>
+      <div id="list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
